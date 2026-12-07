@@ -1,0 +1,4 @@
+{"t": 1796166817.186214, "event": "start", "task": "fig8"}
+{"t": 1796166857.7698271, "event": "end", "task": "fig8", "returncode": 0, "seconds": 40.581}
+{"t": 1796166857.771721, "event": "start", "task": "fig7"}
+{"t": 1796166860.5598872, "event": "end", "task": "fig7", "returncode": 0, "seconds": 2.785}

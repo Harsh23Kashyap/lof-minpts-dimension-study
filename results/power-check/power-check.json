@@ -1,0 +1,122 @@
+{
+ "dev_seeds": [
+  0,
+  1,
+  2
+ ],
+ "n_points": 2000,
+ "dims": [
+  2,
+  8
+ ],
+ "minpts": [
+  2,
+  5,
+  10
+ ],
+ "q99_excess": {
+  "2": {
+   "2": [
+    1.3562574718319582,
+    1.2632959336564946,
+    1.308390843053913
+   ],
+   "5": [
+    0.3679298340779644,
+    0.30532417673261203,
+    0.3529392881445679
+   ],
+   "10": [
+    0.15256836864908374,
+    0.14994133233045903,
+    0.16267263083368988
+   ]
+  },
+  "8": {
+   "2": [
+    0.24505212330761017,
+    0.24221460592278543,
+    0.20720182359607242
+   ],
+   "5": [
+    0.06899800047617788,
+    0.07140236529988697,
+    0.06648359070553478
+   ],
+   "10": [
+    0.03702769322340327,
+    0.035026035282901935,
+    0.03742886218519459
+   ]
+  }
+ },
+ "paper_ordering_d2": true,
+ "dev_log_R_minpts10": -1.446465608170637,
+ "dev_R_minpts10": 0.23540081824836728,
+ "sd_log_excess": {
+  "2": 0.0429252960927259,
+  "8": 0.03560671102735415
+ },
+ "sd_inflation_factor": 2.1169364935501847,
+ "precision_floor_half_width_log_R": 0.1,
+ "seeds_needed_observed_sd": 10,
+ "seeds_needed_inflated_sd": 10,
+ "seconds_per_seed": {
+  "2": 0.258,
+  "8": 0.363
+ },
+ "mechanism": {
+  "2": [
+   {
+    "minpts": 10,
+    "sd_log_kdist": 0.15989089473668028,
+    "sd_log_kdist_predicted": 0.16214679744115035,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 6.0,
+    "share_in_degree_le_2": 0.0
+   },
+   {
+    "minpts": 10,
+    "sd_log_kdist": 0.16379262954690943,
+    "sd_log_kdist_predicted": 0.16214679744115035,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 5.0,
+    "share_in_degree_le_2": 0.0
+   },
+   {
+    "minpts": 10,
+    "sd_log_kdist": 0.16453764551119882,
+    "sd_log_kdist_predicted": 0.16214679744115035,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 5.0,
+    "share_in_degree_le_2": 0.0
+   }
+  ],
+  "8": [
+   {
+    "minpts": 10,
+    "sd_log_kdist": 0.04043431345492557,
+    "sd_log_kdist_predicted": 0.04053669936028759,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 5.0,
+    "share_in_degree_le_2": 0.0
+   },
+   {
+    "minpts": 10,
+    "sd_log_kdist": 0.038878224925078426,
+    "sd_log_kdist_predicted": 0.04053669936028759,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 4.0,
+    "share_in_degree_le_2": 0.0005
+   },
+   {
+    "minpts": 10,
+    "sd_log_kdist": 0.04014247626711757,
+    "sd_log_kdist_predicted": 0.04053669936028759,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 4.0,
+    "share_in_degree_le_2": 0.0
+   }
+  ]
+ }
+}

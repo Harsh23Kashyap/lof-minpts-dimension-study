@@ -1,0 +1,41 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv from environment/uv.lock, not rebuilt); -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX at a folder never created, so no bytecode cache was read or written",
+ "started": "2026-12-02T05:26:03+0530",
+ "finished": "2026-12-02T05:27:24+0530",
+ "commands": [
+  "environment/.venv/bin/python -B scripts/lof_worker.py homogeneous --geometry torus --d 2 --n 2000 --minpts 2 3 4 5 6 8 10 12 15 20 25 30 --seeds 1000 1001 1002 1003 1004 1005 1006 1007 1008 --out results/rerun/raw-torus-d2.json",
+  "environment/.venv/bin/python -B scripts/lof_worker.py homogeneous --geometry torus --d 4 --n 2000 --minpts 2 3 4 5 6 8 10 12 15 20 25 30 --seeds 1000 1001 1002 1003 1004 1005 1006 1007 1008 --out results/rerun/raw-torus-d4.json",
+  "environment/.venv/bin/python -B scripts/lof_worker.py homogeneous --geometry torus --d 8 --n 2000 --minpts 2 3 4 5 6 8 10 12 15 20 25 30 --seeds 1000 1001 1002 1003 1004 1005 1006 1007 1008 --out results/rerun/raw-torus-d8.json",
+  "environment/.venv/bin/python -B scripts/lof_worker.py homogeneous --geometry cube --d 2 --n 2000 --minpts 2 3 4 5 6 8 10 12 15 20 25 30 --seeds 1000 1001 1002 1003 1004 1005 1006 1007 1008 --out results/rerun/raw-cube-d2.json",
+  "environment/.venv/bin/python -B scripts/lof_worker.py homogeneous --geometry cube --d 4 --n 2000 --minpts 2 3 4 5 6 8 10 12 15 20 25 30 --seeds 1000 1001 1002 1003 1004 1005 1006 1007 1008 --out results/rerun/raw-cube-d4.json",
+  "environment/.venv/bin/python -B scripts/lof_worker.py homogeneous --geometry cube --d 8 --n 2000 --minpts 2 3 4 5 6 8 10 12 15 20 25 30 --seeds 1000 1001 1002 1003 1004 1005 1006 1007 1008 --out results/rerun/raw-cube-d8.json"
+ ],
+ "output_dir": "results/rerun",
+ "compared": [
+  "results/extension/raw-torus-d2.json: every record field",
+  "results/extension/raw-torus-d4.json: every record field",
+  "results/extension/raw-torus-d8.json: every record field",
+  "results/extension/raw-cube-d2.json: every record field",
+  "results/extension/raw-cube-d4.json: every record field",
+  "results/extension/raw-cube-d8.json: every record field",
+  "results/extension/summary.json: every field"
+ ],
+ "excluded_fields": [
+  "seconds (worker timing)",
+  "args.out (output path)",
+  "receipt durations"
+ ],
+ "tolerances": {
+  "float fields (R, interval bounds, mechanism ratios, every E and every other float)": 1e-09,
+  "integers, seeds, labels and strings": "exact"
+ },
+ "counts": {
+  "floats_compared": 3532,
+  "exact_fields_compared": 1098,
+  "max_abs_float_diff": 0.0
+ },
+ "pycache_prefix_created": false,
+ "matched": true,
+ "differences": []
+}

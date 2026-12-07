@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>LOF's MinPts guideline in 2, 4 and 8 dimensions</title>
+  <meta name="description" content="On uniform data with no border, LOF's upper-tail noise at MinPts 10 in 8 dimensions is 0.233 times its 2-d value, over 9 samples of 2,000 points per dimension.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark"><svg class="notch-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#glyph-torus"/></svg>LOF in more dimensions</p>
+    <p class="masthead-note">A study of the MinPts guideline in LOF (SIGMOD 2000)</p>
+  </header>
+  <svg width="0" height="0" class="glyph-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="glyph-torus" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <path d="M10 3 l2 3 l2 -3 M10 21 l2 -3 l2 3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M3 8.5 l3 2 l-3 2 M3 12 l3 2 l-3 2 M21 8.5 l-3 2 l3 2 M21 12 l-3 2 l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="glyph-cube" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="main">
+    <section class="opening" aria-labelledby="question">
+      <div class="opening-text">
+        <h1 id="question">Is LOF noisier at MinPts 10 in 8 dimensions than in 2?</h1>
+        <p class="lead">LOF's first guideline sets MinPts at 10 or more, from 2-d examples. We measured LOF's noise on ordinary points under the same rule in 4 and 8 dimensions.</p>
+        <dl class="result-sheet">
+          <div class="result-row">
+            <dt>Our finding, torus at MinPts 10</dt>
+            <dd>On uniform data with no border, the 8-d excess is <strong class="figure">0.233</strong> times the 2-d value (95 percent interval 0.217 to 0.250), over 9 samples of 2,000 points per dimension; in 0 of 9 seed pairs was the 8-d excess at or above the 2-d one.</dd>
+          </div>
+          <div class="result-row">
+            <dt>Control, the paper's 2-d setting at MinPts 10</dt>
+            <dd>Median excess 0.152 (range 0.146 to 0.192); at 8 dimensions 0.037 (range 0.034 to 0.039).</dd>
+          </div>
+        </dl>
+        <p class="define">Excess: the LOF value that only the top 1 percent of points exceed, minus 1.</p>
+        <p class="actions"><a class="button primary" href="#bench">Inspect one seed</a></p>
+      </div>
+      <div class="opening-piece">
+        <figure id="example" class="example" hidden aria-labelledby="example-caption"></figure>
+        <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" class="error-note" hidden>
+          <p>The saved results could not be loaded, so the example and the seed bench are not shown. The text on this page does not depend on them.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="halves" aria-label="The paper and our study">
+      <article class="half paper-half" aria-labelledby="paper-title">
+        <h2 id="paper-title">The paper</h2>
+        <p>LOF compares an object's local density, estimated from its MinPts nearest neighbours, with theirs; deep inside a cluster the score is close to 1. Section 6 recommends MinPts of at least 10 to remove statistical fluctuations.</p>
+        <h3>Reproduced: Figure 8, three clusters in 2-d</h3>
+        <p>Within the preregistered tolerance on 3 of 3 development seeds. The S2 transition comes at MinPts 35 where the paper reports 36, from how neighbours are counted (Definition 4 here).</p>
+        <h3>Reproduced in part: Figure 7, one Gaussian cluster in 2-d</h3>
+        <p>Mean LOF left the 0.95 to 1.15 band on 2 of 3 seeds, only at MinPts 2 (1.157 and 1.177). The paper does not state the cluster size, so ours is a choice.</p>
+      </article>
+      <article class="half study-half" aria-labelledby="study-title">
+        <h2 id="study-title">Our study</h2>
+        <p>Uniform points on the unit torus (distance wraps, so no border) or in the unit cube (border kept), in 2, 4 and 8 dimensions, 9 samples of 2,000 points each, under a sealed protocol.</p>
+        <h3>Torus at MinPts 10: 8 dimensions against 2</h3>
+        <p>The sealed decision rule labels the 0.233 ratio "concentration supported", and the predicted 0.25 lies inside the interval, at its upper edge.</p>
+        <h3>Torus at MinPts 10: why the tail shrinks</h3>
+        <p>Log k-distance spreads 0.255 times as much in 8 dimensions as in 2 (a Gamma model gives 0.25), and the LOF ratio is 0.913 times that, inside the sealed 2/3 to 1.5 window. The competing explanation, one-sided neighbour lists, predicted a ratio above 1. The median k-nn in-degree among the top 1 percent of LOF is 5 at 2 dimensions and 4 at 8, so low in-degree at the top is already there in 2 dimensions and changes little.</p>
+        <h3>Torus at MinPts 10: 4 dimensions against 2</h3>
+        <p>Ratio 0.472 (95 percent interval 0.439 to 0.507), against a predicted 0.5.</p>
+        <h3>Torus: the MinPts that matches the 2-d noise at MinPts 10</h3>
+        <p>MinPts 6 at 4 dimensions and MinPts 3 at 8.</p>
+        <h3>Unit cube, border kept</h3>
+        <p>At MinPts 10 the excess is 1.31, 2.19 and 4.51 times the torus value at 2, 4 and 8 dimensions, so the torus result is no reason to lower MinPts on real data. The matching MinPts (25, 15 and 30) is fragile: from MinPts 20 on, every cube median lies within 0.01 of the 2-d torus reference.</p>
+      </article>
+    </section>
+
+    <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
+      <h2 id="bench-title">Seed bench: torus and cube, 9 seeds per dimension</h2>
+      <p class="bench-intro">Pick a seed and a geometry; the chart places it among all 9 seeds. Values are read from the saved raw files.</p>
+      <div id="app" hidden></div>
+    </section>
+
+    <section class="disclosures" aria-label="Details">
+      <details id="d-bench">
+        <summary>Using the bench</summary>
+        <p>Each seed button picks one seed. One seed gives one sample of 2,000 points per dimension and geometry, so the sheet shows three samples, one per dimension. The geometry switch moves between the torus (no border) and the unit cube (border kept). The MinPts picker, or the step-through, sets the MinPts for both the sheet and the chart. Compare adds a second seed as a dashed line and a second column.</p>
+        <p>Download saves the case you are looking at as JSON with the package version, the data file's hash, the claim ids it rests on and the raw file each value came from. From the repository root, <code>python3 website/tools/check_export.py &lt;file&gt;</code> checks every value in it against those raw files.</p>
+      </details>
+      <details id="d-method">
+        <summary>Method</summary>
+        <p>Points are uniform in the unit square or hypercube. On the torus each coordinate difference wraps around, so every point has the same surroundings; in the cube the distance is plain and the border stays. LOF comes from scikit-learn with MinPts as the neighbour count. For each sample the excess is read at every MinPts on the grid from 2 to 30.</p>
+        <p>The primary ratio compares the 8-d excess with the 2-d excess at MinPts 10 over the 9 seed pairs on a log scale, with a 95 percent interval. The prediction (0.25 at 8 dimensions, 0.5 at 4) and the decision rule were written into PROTOCOL.md and sealed before the run. The mechanism check compares the ratio with the spread of log k-distance, which a Gamma model of the k-nearest-neighbour ball puts at 0.25 for 8 dimensions over 2.</p>
+      </details>
+      <details id="d-reproduction">
+        <summary>Reproduction</summary>
+        <p>The Figure 7 and Figure 8 data are synthetic and the paper does not publish coordinates, so both were regenerated from its descriptions (Figure 7's cluster size is not stated, so ours is a choice) and checked on development seeds only, against tolerances written before the run. The extension's seeds were never used before the seal.</p>
+        <p>Figure 8: within tolerance on 3 of 3 seeds, with the S2 transition one MinPts step from the paper's because of the counting convention. Figure 7: two of its three checks held on 3 of 3 seeds; the mean-LOF band failed only at MinPts 2. The geometry was not retuned, and the extension does not use the mean LOF.</p>
+      </details>
+      <details id="d-limits">
+        <summary>Limits and untested</summary>
+        <p>Not tested: non-uniform or real data, more than 8 dimensions, MinPts above 30 in 8 dimensions, the paper's Section 3 and Section 7.1 examples, and a novelty search.</p>
+        <ul>
+          <li>Uniform data only, 2,000 points per sample, d of 2, 4 and 8, MinPts from 2 to 30.</li>
+          <li>The torus isolates sampling noise, the part of the first guideline this design tests. It does not test the second guideline or ranking by the maximum LOF over a MinPts range.</li>
+          <li>Real data has borders, and in the cube the 8-d excess at MinPts 10 is 4.51 times the torus value.</li>
+          <li>The unit of analysis is one sample (seed and dimension); objects inside a sample are not treated as independent.</li>
+          <li>The clean rerun used the same locked environment, not a rebuilt one, so it is a clean rerun and not a fresh reproduction. Novelty was not searched.</li>
+        </ul>
+      </details>
+      <details id="d-evidence">
+        <summary>Evidence and checks</summary>
+        <p>A separately written validator recomputed the result from the raw files and passed 10 of 10 checks, rejecting 13 of 13 planted corruptions. A clean rerun of all 6 worker calls matched bit for bit: 3,532 floats and 1,098 exact fields.</p>
+        <ul class="file-list">
+          <li><code>results/extension/summary.json</code>: the primary ratio, its interval, the mechanism check and the secondary measures</li>
+          <li><code>results/extension/raw-torus-d2.json</code>, <code>raw-torus-d4.json</code>, <code>raw-torus-d8.json</code> and the three cube files: per-sample values, the source of every number on the bench</li>
+          <li><code>results/extension-validation.json</code>: the separately written validator's record</li>
+          <li><code>results/rerun.json</code>: the clean rerun</li>
+          <li><code>results/baseline/checks.json</code> and <code>BASELINE_FIDELITY.md</code>: the reproduction of Figures 7 and 8</li>
+          <li><code>PROTOCOL.md</code>, sealed in <code>results/freeze.json</code>: the design fixed before the run</li>
+        </ul>
+      </details>
+      <details id="d-sources">
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Markus M. Breunig, Hans-Peter Kriegel, Raymond T. Ng and Jörg Sander. LOF: Identifying Density-Based Local Outliers. Proceedings of ACM SIGMOD 2000. Definitions 3 to 7 and Section 6 are the parts used here.</li>
+          <li>scikit-learn's LocalOutlierFactor, BSD 3-Clause license, used unchanged from its released package.</li>
+          <li>Credits for the site's design references are in THIRD_PARTY_NOTICES.md in this study's repository.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="colophon">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of LOF: Identifying Density-Based Local Outliers (Breunig, Kriegel, Ng and Sander, SIGMOD 2000); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

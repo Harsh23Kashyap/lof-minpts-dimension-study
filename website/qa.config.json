@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["lof-bench-prefs"],
+  "steps": [
+    {"name": "choose seed 1004", "actions": [{"click": "[data-seed='1004']"}], "expect": [{"text": ["#case-title", "Seed 1004"]}]},
+    {"name": "switch to the unit cube", "actions": [{"click": "[data-geometry='cube']"}], "expect": [{"text": ["#case-title", "unit cube, border kept"]}]},
+    {"name": "pick MinPts 20", "actions": [{"select": ["#minpts", "20"]}], "expect": [{"text": ["#case-minpts", "MinPts 20"]}]},
+    {"name": "compare with seed 1007", "actions": [{"select": ["#compare", "1007"]}], "expect": [{"text": ["#compare-title", "Seed 1007"]}, {"count": [".seed-line", 2]}]},
+    {"name": "open the method disclosure", "actions": [{"click": "#d-method summary"}], "expect": [{"visible": "#d-method p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "[data-seed='1002']"}, {"select": ["#compare", "1005"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

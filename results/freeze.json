@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T04:58:11+0530",
+ "files": {
+  "PROTOCOL.md": "2f4d3a0767bbf561b68aedc437707928982403e4ebfa78b0e1543ba40bafbeb5",
+  "environment/pyproject.toml": "4ac6838e4574e5628e36c2897602171792a1b42dbf51afdb303fad8826567ab1",
+  "environment/uv.lock": "55a6b2e8106bed5198dd7e20e0d367d165d1f62a55cb04a4b3429a7364001be6",
+  "scripts/lof_worker.py": "ce58de00fc9cc73658c71af5a300ea00026b988e57f57a317559bc85dbb46079",
+  "scripts/run_extension.py": "6fc366dcb1fb910012c9ec8a551e3683c723c85d383cf822806269118aea9521",
+  "src/analysis.py": "d3ccde0a0f0942d8ed77f71faf18a647e7c8be73054a26e09e7ec340ad71fb2f",
+  "src/lofkit.py": "9994816dfe693ad31a505a3403aee7283ce18af0efc1b8ef05f423533f14017a",
+  "tests/test_lofkit.py": "00c37c022af78ae908827f7ed158c7c8f704948693e57a335d553ca5ebc09613",
+  "tests/test_runner.py": "4fef2deb59862dec2026149e8923cabe22b9277314f8b82d8923307d96f1d29b"
+ }
+}

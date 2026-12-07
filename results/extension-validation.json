@@ -1,0 +1,233 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/raw-torus-d2.json": "6e63b11f4d2b7a11ee8c6d6ab83cbffd74e93ac5bc263af79e24b4d77b2a443a",
+  "results/extension/receipt-torus-d2.json.gz": "db8d6a8bd11ad841a211c0f02c61d9ac84663e50499741026f872a1cfda1935e",
+  "results/extension/raw-torus-d4.json": "0511c5baf3a4fa2369ff8fdffb7badea32a529b8a72e0cc3d7b18b64290b602a",
+  "results/extension/receipt-torus-d4.json.gz": "f42f7f43a59202d71458ddbacac36bbeef697a9e81f2d1ef54128359643f9d75",
+  "results/extension/raw-torus-d8.json": "0201904b3b0cd3090bcd687a1cc27ba8830f4eab878d10186a45bf8e1e7fbb2e",
+  "results/extension/receipt-torus-d8.json.gz": "44249b17ec3d49bd2db8bfcdd518b07c5ec4656bed32412254ca418a25e2e1d4",
+  "results/extension/raw-cube-d2.json": "98c7c5b3444c9651311bfc64c7a8aa151d9711ec8f5b90fca379f8206d0f5e09",
+  "results/extension/receipt-cube-d2.json.gz": "f164e9bc064b45292afac7c151a5a3d68263283a6c607a08a0b4961e6a4689d8",
+  "results/extension/raw-cube-d4.json": "29111433aa6a068943cfc17075ae4f04c07ad2fa9e6e676b3d0641b915711363",
+  "results/extension/receipt-cube-d4.json.gz": "b83477716d34ad0a96becd085763261e8382f1bc9b82d8e6db71816933c3cd2b",
+  "results/extension/raw-cube-d8.json": "c6a47bf6e1f7b5f62065ca9f0507f669f968d4d2ec47e08ff5a4f5b20baf6eb4",
+  "results/extension/receipt-cube-d8.json.gz": "2a1cfce88e86b160cba4bfaf2dfee849f8dbb084e796de908bc4c107c8cae8c4",
+  "results/extension/summary.json": "4d5dbb1b011bb64a5f489f6f8c32ed145ed1ad3791534797298cfb9901f0fe96",
+  "results/extension-run.json": "f684bb704e714a1686b7877b0a3f93e493931df25c61e2363ba5aa94eb4e67a5",
+  "results/extension-run.runner.json": "a9699772097b14589699b239cffd1f1c89349b0f62a650aec353306f48619d6c",
+  "results/freeze.json": "1dc10e7bd247c7e75b122454c356805ac9e5dd3c2457e088e56c475e7a873fbd",
+  "PROTOCOL.md": "2f4d3a0767bbf561b68aedc437707928982403e4ebfa78b0e1543ba40bafbeb5"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed files unchanged on disk",
+   "ok": true,
+   "detail": "9 of 9 sealed files match freeze.json"
+  },
+  {
+   "name": "receipts: exit 0, protocol command, sealed input hashes",
+   "ok": true,
+   "detail": "6 of 6 receipts: exit 0, empty stderr, command and 3 input hashes equal the seal"
+  },
+  {
+   "name": "splits and per-sample identities",
+   "ok": true,
+   "detail": "6 files x 9 records, seeds 1000 to 1008 in order, no development seed, 12 MinPts each, 99th percentile excess at or above the 95th, E above 0, shares are counts over 2000, predicted spread = sqrt(trigamma(10))/d"
+  },
+  {
+   "name": "summary header",
+   "ok": true,
+   "detail": "eval seeds, n and MinPts match the protocol"
+  },
+  {
+   "name": "recomputed primary equals summary.json (floats within 1e-09, integers and labels exact)",
+   "ok": true,
+   "detail": "R 0.233095, 95% interval 0.217097 to 0.250272, discordant 0 of 9, label concentration supported"
+  },
+  {
+   "name": "recomputed mechanism_check equals summary.json (floats within 1e-09, integers and labels exact)",
+   "ok": true,
+   "detail": "all fields match"
+  },
+  {
+   "name": "recomputed secondary equals summary.json (floats within 1e-09, integers and labels exact)",
+   "ok": true,
+   "detail": "all fields match"
+  },
+  {
+   "name": "summary identities",
+   "ok": true,
+   "detail": "exp(log_R) = R, interval = exp(log_R +/- half width), discordant counts sum to 9 with 0 ties, mechanism ratios multiply back to R"
+  },
+  {
+   "name": "run record agrees with summary and runner record hash",
+   "ok": true,
+   "detail": "6 primary fields and the runner record sha256 match"
+  },
+  {
+   "name": "spot check: 3 samples regenerated, LOF from Definitions 3 to 7 (ties kept), E at MinPts 10 within 1e-9",
+   "ok": true,
+   "detail": "torus d=2 seed 1000: |diff| 4.42e-10; torus d=8 seed 1000: |diff| 8.09e-12; cube d=2 seed 1000: |diff| 5.38e-10"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: reverse the d=8 torus records (breaks seed pairing)",
+   "rejected": true,
+   "caught_by": [
+    "splits and per-sample identities"
+   ]
+  },
+  {
+   "name": "reorder: swap MinPts 10 and 12 entries in one d=2 record",
+   "rejected": true,
+   "caught_by": [
+    "splits and per-sample identities"
+   ]
+  },
+  {
+   "name": "score change: one d=8 torus E at MinPts 10 times 1.01",
+   "rejected": true,
+   "caught_by": [
+    "recomputed primary equals summary.json (floats within 1e-09, integers and labels exact)",
+    "recomputed mechanism_check equals summary.json (floats within 1e-09, integers and labels exact)"
+   ]
+  },
+  {
+   "name": "score change: swap the d=2 and d=8 E of seed 1000",
+   "rejected": true,
+   "caught_by": [
+    "splits and per-sample identities"
+   ]
+  },
+  {
+   "name": "score change: summary R plus 1e-6",
+   "rejected": true,
+   "caught_by": [
+    "recomputed primary equals summary.json (floats within 1e-09, integers and labels exact)",
+    "summary identities",
+    "run record agrees with summary and runner record hash"
+   ]
+  },
+  {
+   "name": "membership change: seed 1008 replaced by development seed 2",
+   "rejected": true,
+   "caught_by": [
+    "splits and per-sample identities"
+   ]
+  },
+  {
+   "name": "membership change: drop the last d=8 torus record",
+   "rejected": true,
+   "caught_by": [
+    "splits and per-sample identities"
+   ]
+  },
+  {
+   "name": "membership change: a cube d=8 record placed in the torus d=8 file",
+   "rejected": true,
+   "caught_by": [
+    "splits and per-sample identities"
+   ]
+  },
+  {
+   "name": "label flip: decision label to inconclusive",
+   "rejected": true,
+   "caught_by": [
+    "recomputed primary equals summary.json (floats within 1e-09, integers and labels exact)",
+    "run record agrees with summary and runner record hash"
+   ]
+  },
+  {
+   "name": "label flip: torus and cube d=2 files swapped",
+   "rejected": true,
+   "caught_by": [
+    "splits and per-sample identities"
+   ]
+  },
+  {
+   "name": "label flip: mechanism check passed to false",
+   "rejected": true,
+   "caught_by": [
+    "recomputed mechanism_check equals summary.json (floats within 1e-09, integers and labels exact)",
+    "run record agrees with summary and runner record hash"
+   ]
+  },
+  {
+   "name": "hash: sealed src/lofkit.py hash changed on disk",
+   "rejected": true,
+   "caught_by": [
+    "sealed files unchanged on disk"
+   ]
+  },
+  {
+   "name": "hash: receipt input hash of src/analysis.py changed",
+   "rejected": true,
+   "caught_by": [
+    "receipts: exit 0, protocol command, sealed input hashes"
+   ]
+  }
+ ],
+ "spot_check": [
+  {
+   "sample": "torus d=2 seed 1000",
+   "E_recomputed": 0.14588367153427995,
+   "E_reported": 0.14588367109270672,
+   "abs_diff": 4.415732224316571e-10,
+   "sd_log_kdist_recomputed": 0.14981446390952194,
+   "sd_log_kdist_reported": 0.14981446390952194,
+   "neighbourhoods_larger_than_k": 0
+  },
+  {
+   "sample": "torus d=8 seed 1000",
+   "E_recomputed": 0.03422449489436108,
+   "E_reported": 0.034224494886270884,
+   "abs_diff": 8.090195180443516e-12,
+   "sd_log_kdist_recomputed": 0.039735941397309064,
+   "sd_log_kdist_reported": 0.039735941397309064,
+   "neighbourhoods_larger_than_k": 0
+  },
+  {
+   "sample": "cube d=2 seed 1000",
+   "E_recomputed": 0.17864354899665424,
+   "E_reported": 0.1786435484590958,
+   "abs_diff": 5.375584422040447e-10,
+   "sd_log_kdist_recomputed": 0.16924824437443817,
+   "sd_log_kdist_reported": null,
+   "neighbourhoods_larger_than_k": 0
+  }
+ ],
+ "t_quantile_975_df16": 2.1199052992212772,
+ "readings": [
+  "discordant_down counts pairs with E(d=8) at or above E(d=2), as PROTOCOL.md states; discordant_up counts pairs at or below, the mirror reading of 'goes the other way'",
+  "border share is the ratio of cohort medians of E, cube over torus; PROTOCOL.md does not name the average",
+  "in-degree per dimension is the median over the 9 seeds of each sample's median; the per-object values come from the raw files and are not recomputed here",
+  "spot-check differences near 5e-10 match scikit-learn 1.9.1 adding 1e-10 to the mean reachability distance in _local_reachability_density (sklearn/neighbors/_lof.py line 523); Definition 6 has no such term"
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.2330949272312584,
+  "ci95": [
+   0.21709689743276966,
+   0.25027186359386605
+  ],
+  "discordant_down": 0,
+  "label": "concentration supported",
+  "mechanism_check": {
+   "kdist_spread_ratio": 0.2551779240516394,
+   "R_over_kdist_ratio": 0.9134603947326095,
+   "passed": true
+  },
+  "R_d4_over_d2": 0.47171250338309395,
+  "matching_minpts": {
+   "torus-d2": 10,
+   "torus-d4": 6,
+   "torus-d8": 3,
+   "cube-d2": 25,
+   "cube-d4": 15,
+   "cube-d8": 30
+  }
+ }
+}

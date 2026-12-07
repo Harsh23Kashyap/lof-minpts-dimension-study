@@ -1,0 +1,12 @@
+{"t": 1796169363.040404, "event": "start", "geometry": "torus", "d": 2}
+{"t": 1796169376.59071, "event": "end", "geometry": "torus", "d": 2, "returncode": 0, "seconds": 13.547}
+{"t": 1796169376.5946372, "event": "start", "geometry": "torus", "d": 4}
+{"t": 1796169390.1369972, "event": "end", "geometry": "torus", "d": 4, "returncode": 0, "seconds": 13.538}
+{"t": 1796169390.14054, "event": "start", "geometry": "torus", "d": 8}
+{"t": 1796169404.750616, "event": "end", "geometry": "torus", "d": 8, "returncode": 0, "seconds": 14.607}
+{"t": 1796169404.754117, "event": "start", "geometry": "cube", "d": 2}
+{"t": 1796169418.265878, "event": "end", "geometry": "cube", "d": 2, "returncode": 0, "seconds": 13.509}
+{"t": 1796169418.269546, "event": "start", "geometry": "cube", "d": 4}
+{"t": 1796169431.428515, "event": "end", "geometry": "cube", "d": 4, "returncode": 0, "seconds": 13.156}
+{"t": 1796169431.4324841, "event": "start", "geometry": "cube", "d": 8}
+{"t": 1796169444.8832672, "event": "end", "geometry": "cube", "d": 8, "returncode": 0, "seconds": 13.446}

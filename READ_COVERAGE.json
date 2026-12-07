@@ -1,0 +1,64 @@
+{
+  "paper": {
+    "title": "LOF: Identifying Density-Based Local Outliers",
+    "version": "Proc. ACM SIGMOD 2000, DOI 10.1145/342009.335388 (authors' 12-page PDF)",
+    "url": "https://web.archive.org/web/20200209212147/http://www.dbs.ifi.lmu.de/Publikationen/Papers/LOF.pdf",
+    "pdf_sha256": "d6e378582bf7a0f6f9e34e2b11b0b4e7bc9016b4f20e5bc041760f6bb57cb566"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3 Problems of Existing (Non-Local) Approaches",
+    "4 Formal Definition of Local Outliers",
+    "5.1 LOF for Objects Deep in a Cluster",
+    "Theorem 2 statement and Corollary 1 (page 7)",
+    "6 The Impact of the Parameter MinPts",
+    "7 Experiments (7.1 Synthetic Example, 7.2 Hockey Data, 7.3 Soccer Data, 7.4 Performance)",
+    "8 Conclusions"
+  ],
+  "sections_skimmed": [
+    "5.2 Theorem 1 proof (page 5)",
+    "5.3 The Tightness of the Bounds (page 6, Figures 4 and 5)",
+    "References and appendix proof of Theorem 2 (page 12)"
+  ],
+  "pages_total": 12,
+  "pages_read": 9,
+  "pages_read_list": [1, 2, 3, 4, 7, 8, 9, 10, 11],
+  "pages_skimmed": 3,
+  "pages_skimmed_list": [5, 6, 12],
+  "figures_total": 12,
+  "figures_note": "11 figures (Figures 1 to 11) and 1 table (Table 3)",
+  "figures_inspected": [
+    "Figure 1: 2-d dataset DS1 (page 2, rendered image)",
+    "Figure 7: LOF min, max, mean and std. dev. over MinPts for a Gaussian cluster (page 8, rendered image)",
+    "Figure 8: LOF over MinPts 10 to 50 for one point in each of S1, S2, S3 (page 9, rendered image)",
+    "Figure 9: LOF for all points of the Section 7.1 dataset at MinPts 40 (page 9, rendered image)",
+    "Table 3: soccer player outliers with LOF above 1.5 (page 10, text)"
+  ],
+  "code": {
+    "repo": "https://github.com/scikit-learn/scikit-learn",
+    "commit": "tag 1.9.1",
+    "license": "BSD-3-Clause",
+    "files_read": [
+      {"path": "sklearn/neighbors/_lof.py", "lines": 86, "ranges": "266-325 (fit), 498-523 (_local_reachability_density)", "file_lines": 523, "sha256": "cbf7b8319b41da4132a40c6d493ec5e732702e97ee66ec8ef1f5e84658b07a95"}
+    ]
+  },
+  "excluded": [
+    {"path": "Section 7.4 Performance, Figures 10 and 11", "reason": "wall-clock timing study (Pentium III 450 MHz, Java, X-tree index); not reproduced"},
+    {"path": "Sections 7.2 and 7.3 data", "reason": "the NHL96 and 1998/99 Bundesliga player tables are not distributed with the paper"},
+    {"path": "Pages 5, 6 and 12", "reason": "skimmed only: proofs and the bound-tightness analysis, which the reproduced result does not depend on; nothing is claimed from them"},
+    {"path": "sklearn/neighbors/_lof.py outside lines 266-325 and 498-523", "reason": "novelty mode, predict and score_samples are not on the reproduced code path"}
+  ],
+  "open_questions": [
+    "The number of points in the Figure 7 Gaussian cluster and its variance are not stated.",
+    "Figure 8 gives only the cluster sizes (10, 35, 500); positions and spreads must be chosen, so plotted LOF heights will differ.",
+    "Off by one: the text says S2 neighbourhoods start to include S1 objects at MinPts 36, but an S2 object has 34 other S2 objects, so under Definition 4 its 35th neighbour already lies outside S2; the same reasoning gives the stated 45 for the combined S1 and S2 set of 45 objects.",
+    "Page 8 says 'the LOFs of the objects in S1 and S3 change more wildly' right after calling S3 stable; S2 is probably meant.",
+    "scikit-learn keeps exactly k neighbours and breaks distance ties arbitrarily, while Definition 4 keeps all tied objects; this matters only with duplicate or tied distances.",
+    "scikit-learn adds 1e-10 to the mean reachability distance in the lrd; the paper assumes no duplicates instead.",
+    "The uniform-distribution claim (objects with LOF significantly above 1 for MinPts below 10) gives no dataset size and no LOF values.",
+    "Section 7.1 says the dataset 'contains a couple of outliers' and later that 'the remaining seven objects all have significantly larger LOF values'; the exact outlier count and positions are not given."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && PYTHONPATH=../../toolkit python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-02T05:01:07+0530",
+ "heavy_slot_acquired": "2026-12-02T05:03:21+0530",
+ "finished": "2026-12-02T05:05:05+0530",
+ "exit_code": 0,
+ "failure_kept": false,
+ "outputs": [
+  "results/extension/raw-torus-d2.json",
+  "results/extension/raw-torus-d4.json",
+  "results/extension/raw-torus-d8.json",
+  "results/extension/raw-cube-d2.json",
+  "results/extension/raw-cube-d4.json",
+  "results/extension/raw-cube-d8.json",
+  "results/extension/summary.json"
+ ],
+ "receipts": 6,
+ "receipt_files": [
+  "results/extension/receipt-cube-d2.json.gz",
+  "results/extension/receipt-cube-d4.json.gz",
+  "results/extension/receipt-cube-d8.json.gz",
+  "results/extension/receipt-torus-d2.json.gz",
+  "results/extension/receipt-torus-d4.json.gz",
+  "results/extension/receipt-torus-d8.json.gz"
+ ],
+ "progress": "results/extension/progress.jsonl",
+ "launch_log": "results/extension-run.log",
+ "runner_record": "results/extension-run.runner.json",
+ "runner_record_sha256": "a9699772097b14589699b239cffd1f1c89349b0f62a650aec353306f48619d6c",
+ "seal_checked": "prt check-seal PASS before launch; the runner's preflight checked it again",
+ "primary_result": {
+  "endpoint": "R, torus, MinPts 10, d = 8 over d = 2, 9 evaluation seeds per dimension",
+  "R": 0.2330949272312584,
+  "ci95": [
+   0.21709689743276983,
+   0.25027186359386583
+  ],
+  "label": "concentration supported",
+  "discordant_down": 0,
+  "target": 0.25,
+  "ci_contains_target": true,
+  "mechanism_check_passed": true
+ }
+}

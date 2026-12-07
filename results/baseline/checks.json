@@ -1,0 +1,133 @@
+{
+ "dev_seeds": [
+  0,
+  1,
+  2
+ ],
+ "fig8": {
+  "0": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "values": {
+    "s1_drop_minpts": 35,
+    "s2_first_above_1_2_from_35": 45,
+    "median_first_minpts_s2_reaches_s1": 35,
+    "median_first_minpts_s12_reaches_s3": 45,
+    "s1_median_range_10_34": [
+     1.8980455426671987,
+     4.4697721932098045
+    ],
+    "s2_median_max_10_44": 1.0192890517569586,
+    "s2_median_at_50": 2.374277713304927,
+    "s3_median_range_10_50": [
+     1.0044019062926273,
+     1.0095977550641746
+    ]
+   }
+  },
+  "1": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "values": {
+    "s1_drop_minpts": 35,
+    "s2_first_above_1_2_from_35": 45,
+    "median_first_minpts_s2_reaches_s1": 35,
+    "median_first_minpts_s12_reaches_s3": 45,
+    "s1_median_range_10_34": [
+     1.7709275592325298,
+     3.974442883173544
+    ],
+    "s2_median_max_10_44": 1.0217647115527835,
+    "s2_median_at_50": 2.493039503928439,
+    "s3_median_range_10_50": [
+     1.0053547810833792,
+     1.0127517929903478
+    ]
+   }
+  },
+  "2": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "values": {
+    "s1_drop_minpts": 35,
+    "s2_first_above_1_2_from_35": 45,
+    "median_first_minpts_s2_reaches_s1": 35,
+    "median_first_minpts_s12_reaches_s3": 45,
+    "s1_median_range_10_34": [
+     1.7298847857510957,
+     3.761829600563734
+    ],
+    "s2_median_max_10_44": 1.0350882067258758,
+    "s2_median_at_50": 2.342905578152102,
+    "s3_median_range_10_50": [
+     1.0017776151975655,
+     1.0131034205183167
+    ]
+   }
+  }
+ },
+ "fig7": {
+  "0": {
+   "F1": true,
+   "F2": true,
+   "F3": false,
+   "values": {
+    "max_at_2": 5.07983521935602,
+    "min_of_max_3_10": 2.4635342999341416,
+    "max_at_50": 2.4710059968255305,
+    "largest_sd_step_3_10": 0.13224067386063337,
+    "largest_sd_step_11_50": 0.003784402618995375,
+    "mean_range": [
+     1.0701207753971453,
+     1.156978396160619
+    ]
+   }
+  },
+  "1": {
+   "F1": true,
+   "F2": true,
+   "F3": false,
+   "values": {
+    "max_at_2": 4.747044319517353,
+    "min_of_max_3_10": 2.947960458150189,
+    "max_at_50": 2.630158709860926,
+    "largest_sd_step_3_10": 0.12574201111200195,
+    "largest_sd_step_11_50": 0.003675767830924992,
+    "mean_range": [
+     1.0829279538638643,
+     1.177320015532961
+    ]
+   }
+  },
+  "2": {
+   "F1": true,
+   "F2": true,
+   "F3": true,
+   "values": {
+    "max_at_2": 3.8614202893068903,
+    "min_of_max_3_10": 2.151932795142599,
+    "max_at_50": 1.8896167029951654,
+    "largest_sd_step_3_10": 0.08747775416116627,
+    "largest_sd_step_11_50": 0.0017880688116309051,
+    "mean_range": [
+     1.0629580554291096,
+     1.1333979606166489
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "fig8_all_seeds_pass": true,
+  "fig7_seeds_passing": 1,
+  "fig7_pass": false
+ }
+}

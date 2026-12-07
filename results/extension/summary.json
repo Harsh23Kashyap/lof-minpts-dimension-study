@@ -1,0 +1,80 @@
+{
+ "eval_seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "n_points": 2000,
+ "primary_minpts": 10,
+ "primary": {
+  "R": 0.2330949272312584,
+  "ci": [
+   0.21709689743276983,
+   0.25027186359386583
+  ],
+  "log_R": -1.4563094953768894,
+  "half_width_log": 0.07110199778226232,
+  "df": 16,
+  "discordant_down": 0,
+  "discordant_up": 9,
+  "label": "concentration supported",
+  "contains_quarter": true
+ },
+ "mechanism_check": {
+  "kdist_spread_ratio": 0.2551779240516394,
+  "R_over_kdist_ratio": 0.9134603947326095,
+  "passed": true
+ },
+ "secondary": {
+  "R_d4_over_d2": {
+   "R": 0.47171250338309395,
+   "ci": [
+    0.4388935763386141,
+    0.5069855150403773
+   ],
+   "log_R": -0.7513855819770963,
+   "half_width_log": 0.07211273623792956,
+   "df": 16
+  },
+  "matching_minpts": {
+   "torus-d2": 10,
+   "torus-d4": 6,
+   "torus-d8": 3,
+   "cube-d2": 25,
+   "cube-d4": 15,
+   "cube-d8": 30
+  },
+  "border_share": {
+   "d2": {
+    "cube_over_torus": 1.3108137677463463
+   },
+   "d4": {
+    "cube_over_torus": 2.1863047032374783
+   },
+   "d8": {
+    "cube_over_torus": 4.5108196594263505
+   }
+  },
+  "sd_ratio_d8_over_d2": 0.2883953813472672,
+  "in_degree": {
+   "d2": {
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 5.0
+   },
+   "d4": {
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 5.0
+   },
+   "d8": {
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 4.0
+   }
+  }
+ }
+}

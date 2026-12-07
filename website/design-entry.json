@@ -1,0 +1,9 @@
+{
+ "slug": "lof-minpts-dimension-study",
+ "institution": "University of British Columbia",
+ "area": "data mining: density-based local outliers (LOF) and the MinPts guideline in more dimensions",
+ "accent": "#1279a8",
+ "type_pairing": "Bodoni 72 headings / Seravek text, labels and controls / Andale Mono figures and seed ids (system stacks)",
+ "archetype": "paper pattern sheet split: question, the paper's guideline and our finding beside one saved seed's two pattern pieces (2-d and 8-d torus tails at MinPts 10), then the paper half beside our half under setting-named headings, then a seed bench with seed list, geometry switch, MinPts picker with step-through, compare picker, evidence sheet and export around one tail-against-dimension chart, then closed disclosures",
+ "signature": "edge notches: each sample drawn as a pattern piece, the boundary-free torus with matching single and double notches on opposite edges (those edges join) and the unit cube with a heavy cut line (border kept); used as the geometry key in the switch, the chart legend and the saved example"
+}

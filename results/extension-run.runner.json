@@ -1,0 +1,15 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "failure_kept": false,
+ "outputs": [
+  "results/extension/raw-torus-d2.json",
+  "results/extension/raw-torus-d4.json",
+  "results/extension/raw-torus-d8.json",
+  "results/extension/raw-cube-d2.json",
+  "results/extension/raw-cube-d4.json",
+  "results/extension/raw-cube-d8.json",
+  "results/extension/summary.json"
+ ],
+ "finished_at": "2026-12-02T05:05:04+0530"
+}

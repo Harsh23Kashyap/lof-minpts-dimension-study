@@ -1,0 +1,143 @@
+{
+ "task": "homogeneous",
+ "args": {
+  "task": "homogeneous",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "out": "./results/power-check/torus-d8-dev.json",
+  "geometry": "torus",
+  "d": 8,
+  "n": 2000,
+  "minpts": [
+   2,
+   5,
+   10
+  ]
+ },
+ "seconds": 1.089,
+ "records": [
+  {
+   "seed": 0,
+   "geometry": "torus",
+   "d": 8,
+   "n": 2000,
+   "per_minpts": [
+    {
+     "minpts": 2,
+     "q99_excess": 0.24505212330761017,
+     "q95_excess": 0.151035611638346,
+     "sd": 0.06578610809264901,
+     "mean": 1.031973178997426,
+     "share_above_1_5": 0.0
+    },
+    {
+     "minpts": 5,
+     "q99_excess": 0.06899800047617788,
+     "q95_excess": 0.04654095666496727,
+     "sd": 0.02163448639158991,
+     "mean": 1.0079845297595584,
+     "share_above_1_5": 0.0
+    },
+    {
+     "minpts": 10,
+     "q99_excess": 0.03702769322340327,
+     "q95_excess": 0.02310281629133626,
+     "sd": 0.011731042264423418,
+     "mean": 1.0029753101051821,
+     "share_above_1_5": 0.0
+    }
+   ],
+   "mechanism": {
+    "minpts": 10,
+    "sd_log_kdist": 0.04043431345492557,
+    "sd_log_kdist_predicted": 0.04053669936028759,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 5.0,
+    "share_in_degree_le_2": 0.0
+   }
+  },
+  {
+   "seed": 1,
+   "geometry": "torus",
+   "d": 8,
+   "n": 2000,
+   "per_minpts": [
+    {
+     "minpts": 2,
+     "q99_excess": 0.24221460592278543,
+     "q95_excess": 0.14330433490517702,
+     "sd": 0.06543274334520502,
+     "mean": 1.0282054219127748,
+     "share_above_1_5": 0.0005
+    },
+    {
+     "minpts": 5,
+     "q99_excess": 0.07140236529988697,
+     "q95_excess": 0.045436651588679045,
+     "sd": 0.021949037709359905,
+     "mean": 1.007951716855945,
+     "share_above_1_5": 0.0
+    },
+    {
+     "minpts": 10,
+     "q99_excess": 0.035026035282901935,
+     "q95_excess": 0.022011329029007598,
+     "sd": 0.011147511717412283,
+     "mean": 1.003004598771546,
+     "share_above_1_5": 0.0
+    }
+   ],
+   "mechanism": {
+    "minpts": 10,
+    "sd_log_kdist": 0.038878224925078426,
+    "sd_log_kdist_predicted": 0.04053669936028759,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 4.0,
+    "share_in_degree_le_2": 0.0005
+   }
+  },
+  {
+   "seed": 2,
+   "geometry": "torus",
+   "d": 8,
+   "n": 2000,
+   "per_minpts": [
+    {
+     "minpts": 2,
+     "q99_excess": 0.20720182359607242,
+     "q95_excess": 0.1340357224967954,
+     "sd": 0.059731081137512285,
+     "mean": 1.0273798767744753,
+     "share_above_1_5": 0.0
+    },
+    {
+     "minpts": 5,
+     "q99_excess": 0.06648359070553478,
+     "q95_excess": 0.045920153657770246,
+     "sd": 0.021570542706467476,
+     "mean": 1.0073715457106303,
+     "share_above_1_5": 0.0
+    },
+    {
+     "minpts": 10,
+     "q99_excess": 0.03742886218519459,
+     "q95_excess": 0.023354855125320872,
+     "sd": 0.011606106311724615,
+     "mean": 1.003092889700347,
+     "share_above_1_5": 0.0
+    }
+   ],
+   "mechanism": {
+    "minpts": 10,
+    "sd_log_kdist": 0.04014247626711757,
+    "sd_log_kdist_predicted": 0.04053669936028759,
+    "median_in_degree": 10.0,
+    "median_in_degree_top1pct": 4.0,
+    "share_in_degree_le_2": 0.0
+   }
+  }
+ ]
+}

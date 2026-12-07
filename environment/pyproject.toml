@@ -1,0 +1,13 @@
+[project]
+name = "lof-minpts-study"
+version = "0.1.0"
+description = "Environment for the LOF MinPts reproduction and its sealed extension"
+requires-python = "==3.14.*"
+dependencies = [
+    "scikit-learn==1.9.1",
+    "numpy==2.3.5",
+    "pytest==9.0.2",
+]
+
+[tool.uv]
+package = false
